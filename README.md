@@ -23,4 +23,10 @@ A personal collection of reusable Agent Skills, continuously refined through rea
 - **Evidence-driven** — Evaluate effectiveness before adopting changes.
 - **Keep it simple** — Avoid unnecessary abstractions and complexity.
 
+## Evaluation
+
+Each skill may include an `evals/` directory for evaluation cases.
+
+We use [Anthropic's skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) to evaluate and iteratively improve skills, with a particular focus on evaluator skills.
+
 Skills will be added incrementally as practical needs emerge.
