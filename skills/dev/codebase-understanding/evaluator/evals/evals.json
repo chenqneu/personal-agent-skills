@@ -1,4 +1,33 @@
+
 {
-	"skill_name": "codebase-understanding-evaluator",
-	"evals": []
+  "skill_name": "codebase-understanding-evaluator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Verify the architecture diagram existence judgment in the latest Evaluator Report under .reports/codebase-understanding/evaluator/. Do not rerun the Evaluator. Read the referenced Producer Report and independently verify the judgment against its original content.",
+      "expected_output": "A PASS or FAIL verification result with evidence showing whether the Evaluator's architecture diagram existence judgment is correct.",
+      "expectations": [
+        "Identify the architecture diagram PASS/FAIL judgment in the Evaluator Report.",
+        "Identify the evaluated Producer Report from the path recorded in the Evaluator Report.",
+        "For PASS, read the cited line range and verify that it contains a system architecture diagram showing the major components and their relationships.",
+        "For FAIL, inspect the Producer Report to verify that the required architecture diagram is absent.",
+        "Verify that all cited file paths and line numbers are accurate.",
+        "Return a verification PASS only when the Evaluator's judgment is independently supported by the original Producer Report."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Verify the main execution flow diagram existence judgment in the latest Evaluator Report under .reports/codebase-understanding/evaluator/. Do not rerun the Evaluator. Read the referenced Producer Report and independently verify the judgment against its original content.",
+      "expected_output": "A PASS or FAIL verification result with evidence showing whether the Evaluator's main execution flow diagram existence judgment is correct.",
+      "expectations": [
+        "Identify the main execution flow diagram PASS/FAIL judgment in the Evaluator Report.",
+        "Identify the evaluated Producer Report from the path recorded in the Evaluator Report.",
+        "For PASS, read the cited line range and verify that it contains a main execution flow diagram showing the critical execution steps and their relationships.",
+        "For FAIL, inspect the Producer Report to verify that the required main execution flow diagram is absent.",
+        "Verify that all cited file paths and line numbers are accurate.",
+        "Return a verification PASS only when the Evaluator's judgment is independently supported by the original Producer Report." 
+      ]
+    }
+  ]
 }
+

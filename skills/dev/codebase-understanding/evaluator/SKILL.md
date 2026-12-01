@@ -44,6 +44,11 @@ Prioritize detecting substantive errors and omissions over stylistic improvement
 
 - Summarize the report's reliability and completeness.
 - Identify its most significant strengths and weaknesses.
+- Explicitly report whether the required architecture diagram and
+  main execution flow diagram are present (PASS/FAIL).
+- For each PASS, cite the evaluated report's file path and exact
+  start/end line numbers as verifiable evidence.
+- For each FAIL, identify the inspected report and explain what is missing.
 
 ### 2. Findings
 
