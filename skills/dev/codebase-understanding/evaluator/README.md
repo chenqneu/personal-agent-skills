@@ -35,17 +35,15 @@ Evaluator reliability must not be assumed. It must be validated and continuously
 
 ## Quality Model
 
-The Evaluator should be assessed along three dimensions:
+Assess the Evaluator along three core dimensions:
 
 |    Dimension        |                          Question                                                  |
 |---------------------|------------------------------------------------------------------------------------|
 |    **Coverage**     | Does the Evaluator check all important quality requirements?                       |
-|    **Precision**    | Are the issues reported by the Evaluator genuine?                                  |
-|    **Recall**       | Does the Evaluator detect issues that actually exist?                              |
+|    **Accuracy**     | Are the Evaluator's judgments correct?                                             |
+|    **Consistency**  | Does the Evaluator produce consistent judgments across repeated evaluations?       |
 
-Coverage, Precision, and Recall establish the basic reliability of quality judgments.
-
-The initial evaluation scope includes architecture diagrams, execution flows, core components, and source-code evidence, as defined by the Producer Skill.
+These dimensions guide the design of systematic evals and provide the basis for measuring Evaluator reliability.
 
 ## Eval Design
 
@@ -53,7 +51,16 @@ Use [Anthropic's skill-creator](https://github.com/anthropics/skills/tree/main/s
 
 Prefer cases with independently verifiable expectations.
 
-### 1. Requirement Coverage
+### 1. Verification Strategy
+
+Use two complementary approaches to validate Evaluator reliability:
+
+- Direct Checks — Verify simple, observable requirements through natural language judgments or deterministic checks, such as diagram existence and required report sections.
+- Executable Verification — For complex correctness claims, use natural language to guide source-code inspection and executable checks. Prefer independently verifiable evidence over unsupported LLM judgments.
+
+Apply the simplest reliable verification method for each requirement. Escalate to executable verification when direct checks are insufficient.
+
+### 2. Requirement Coverage
 
 Verify that the Evaluator checks the important requirements defined by the Producer Skill.
 
@@ -66,7 +73,23 @@ For example:
 
 Checking a requirement is not the same as correctly evaluating it. Coverage tests should therefore be complemented by correctness tests.
 
-### 2. Controlled Defect Injection
+### 3. Accuracy Verification
+
+Verify that the Evaluator's judgments agree with independently verified reference facts.
+
+#### 3.1. Ground Truth / Golden Cases
+
+Establish reusable test cases with verified expected judgments and supporting evidence.
+
+Include both correct and defective reports to evaluate false positives and missed defects.
+
+#### 3.2. Code-based Verification
+
+Use source-code inspection, static analysis, or executable tests to establish or verify reference facts.
+
+Prefer independently verifiable evidence over unsupported LLM judgments.
+
+#### 3.3. Controlled Defect Injection
 
 Start from a real report with verified reference facts, and introduce a known defect while keeping other content unchanged.
 
@@ -81,9 +104,23 @@ Examples include:
 
 Verify that the Evaluator detects the injected defect and provides supporting evidence.
 
+### 4. Consistency Testing
+
+Run the same eval cases multiple times under equivalent conditions to assess the stability of Evaluator judgments.
+
+Verify that:
+
+- The Evaluator consistently checks the same required criteria.
+- PASS/FAIL judgments remain consistent across repeated runs.
+- Reported defects remain consistent, and supporting evidence remains valid.
+
+Record inconsistencies and investigate their causes.
+
+Consistency does not imply correctness; judgments must also satisfy Accuracy requirements.
+
 ## Evaluation Workflow - Keep It General Unless Necessary
 
-Follow a test-driven, evidence-based improvement process:
+Follow a test-driven, evidence-based process to improve Evaluator reliability, focusing on coverage, accuracy, and consistency:
 
 1. **Define Evals** — Establish reusable cases with verifiable expectations.
 2. **Establish Baseline** — Evaluate the existing Evaluator before changing its behavior.
@@ -118,9 +155,9 @@ evaluator/
 - `evals/evals.json` defines reusable evaluation cases and their expectations, following Anthropic's skill-creator schema.
 - `evals/files/general/` contains language-independent fixtures, such as reports with missing architecture or execution-flow diagrams.
 - `evals/files/<language>/` contains language-specific source code and report fixtures for testing component relationships, execution flows, and source-code accuracy.
-- `<project-workspace>/` stores project-specific test inputs, generated reports, execution traces, grading results, and benchmarks.
+- `<project-workspace>/` stores project-specific test inputs, generated reports, execution traces, and grading results.
 
-Generated reports, execution traces, grading results, and benchmarks should be stored outside the reusable eval definitions.
+Generated reports, execution traces, and grading results should be stored outside the reusable eval definitions.
 
 ## Principles
 
