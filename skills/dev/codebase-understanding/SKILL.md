@@ -49,8 +49,18 @@ Present findings progressively, from the overall picture to essential implementa
 ### 1. Overall Understanding
 
 - Summarize the project's objectives and overall solution.
-- Illustrate the system architecture and core component relationships using a concise text diagram.
-- Illustrate the main execution flows and data flow using concise text diagrams where helpful.
+
+- **Architecture (Static View)**:
+  - Provide a high-level overview of the system's core components and their responsibilities.
+  - Clearly show system boundaries, internal component relationships, and external dependencies.
+  - Use a concise text diagram that reflects the actual architecture, without imposing predefined layers.
+  - Focus on structural relationships; leave execution details to the Runtime View.
+
+- **Main Execution Flow (Runtime View)**:
+  - Explain how core components collaborate to accomplish critical tasks.
+  - Illustrate execution sequences, interactions, and data flows using concise text diagrams.
+  - Show key branches, feedback loops, and termination conditions where applicable.
+  - Group multiple execution flows under a single section, with subsections for individual flows.
 
 ### 2. Core Components
 
@@ -59,6 +69,7 @@ For each core component:
 - Identify key classes, functions, interfaces, and their precise source locations.
 - Explain how its core design and implementation support the overall solution.
 - Highlight meaningful limitations, confirmed issues, and unresolved questions when relevant.
+- Assess cohesion and coupling when relevant, highlighting significant design strengths or weaknesses supported by source evidence.
 
 ### 3. Verification
 
