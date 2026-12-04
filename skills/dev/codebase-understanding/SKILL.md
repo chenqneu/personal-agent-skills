@@ -52,15 +52,17 @@ Present findings progressively, from the overall picture to essential implementa
 
 - **Architecture (Static View)**:
   - Provide a high-level overview of the system's core components and their responsibilities.
-  - Clearly show system boundaries, internal component relationships, and external dependencies.
+  - Clearly show system boundaries, key component relationships, and external dependencies.
+  - Distinguish direct dependencies from runtime interactions, and avoid misleading transitive relationships.
   - Use a concise text diagram that reflects the actual architecture, without imposing predefined layers.
   - Focus on structural relationships; leave execution details to the Runtime View.
 
 - **Main Execution Flow (Runtime View)**:
   - Explain how core components collaborate to accomplish critical tasks.
-  - Illustrate execution sequences, interactions, and data flows using concise text diagrams.
+  - Illustrate end-to-end execution paths using concise text diagrams, clearly showing component interactions, data/state transitions, and feedback loops where applicable.
   - Show key branches, feedback loops, and termination conditions where applicable.
   - Group multiple execution flows under a single section, with subsections for individual flows.
+  - Verify that each execution flow diagram accurately represents its execution path, including relevant data/state transitions, branches, feedback loops, and termination conditions.
 
 ### 2. Core Components
 
