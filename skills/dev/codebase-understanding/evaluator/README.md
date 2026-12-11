@@ -33,6 +33,14 @@ independently verified source-code evidence, minimizing the need for manually de
 
 Evaluator reliability must not be assumed. It must be validated and continuously improved through systematic evals.
 
+### Roles and Responsibilities
+
+- **Producer (Human-readable)** — Produces accurate, complete, and understandable reports for humans.
+- **Evaluator (Machine-readable)** — Produces structured, evidence-backed quality assessments with explicit claims, evidence, and verdicts.
+- **Evals (Reliability Assurance)** — Independently validates Evaluator reliability through deterministic rules, executable checks, and verified ground truth, using LLM judgments only when necessary.
+
+Evaluator judgments must not be treated as ground truth without independent verification.
+
 ## Quality Model
 
 Assess the Evaluator along three core dimensions:

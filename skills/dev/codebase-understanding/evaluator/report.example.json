@@ -1,0 +1,146 @@
+{
+  "schema_version": "",
+  "metadata": {
+    "session_id": "",
+    "timestamp": "",
+    "target_codebase": "",
+    "producer_report": "",
+    "producer_skill": "",
+    "evaluator_skill": "",
+    "git_revision": ""
+  },
+  "overall_assessment": {
+    "summary": "",
+    "strengths": [
+      ""
+    ],
+    "weaknesses": [
+      ""
+    ]
+  },
+  "requirement_coverage": {
+    "overall_understanding": {
+      "overview": [
+        {
+          "id": "",
+          "requirement": "",
+          "evidence": "",
+          "verdict": "PASS"
+        }
+      ],
+      "architecture": [
+        {
+          "id": "",
+          "requirement": "",
+          "evidence": "",
+          "verdict": "PASS"
+        }
+      ],
+      "runtime_view": [
+        {
+          "id": "",
+          "requirement": "",
+          "evidence": "",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    "core_components": [
+      {
+        "id": "",
+        "requirement": "",
+        "evidence": "",
+        "verdict": "PASS"
+      }
+    ],
+    "verification": [
+      {
+        "id": "",
+        "requirement": "",
+        "evidence": "",
+        "verdict": "PASS"
+      }
+    ]
+  },
+  "factual_accuracy": {
+    "architecture": [
+      {
+        "id": "",
+        "source": "",
+        "target": "",
+        "relationship": "",
+        "evidence": [
+          {
+            "file": "",
+            "start_line": 0,
+            "end_line": 0,
+            "description": ""
+          }
+        ],
+        "verdict": "PASS"
+      }
+    ],
+    "runtime_behavior": [
+      {
+        "id": "",
+        "claim": "",
+        "evidence": [
+          {
+            "file": "",
+            "start_line": 0,
+            "end_line": 0,
+            "description": ""
+          }
+        ],
+        "verdict": "PASS"
+      }
+    ],
+    "other_claims": [
+      {
+        "id": "",
+        "claim": "",
+        "evidence": [
+          {
+            "file": "",
+            "start_line": 0,
+            "end_line": 0,
+            "description": ""
+          }
+        ],
+        "verdict": "PASS"
+      }
+    ]
+  },
+  "clarity": {
+    "issues": [
+      {
+        "id": "",
+        "description": "",
+        "report_location": "",
+        "severity": ""
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "",
+      "category": "",
+      "severity": "",
+      "related_checks": [
+        ""
+      ],
+      "description": "",
+      "impact": ""
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "",
+      "related_findings": [
+        ""
+      ],
+      "priority": "",
+      "action": ""
+    }
+  ]
+}

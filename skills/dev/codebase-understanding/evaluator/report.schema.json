@@ -1,0 +1,407 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Codebase Understanding Evaluator Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "metadata",
+    "overall_assessment",
+    "requirement_coverage",
+    "factual_accuracy",
+    "clarity",
+    "findings",
+    "recommendations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "description": "Fixed version of the report structure."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "session_id",
+        "timestamp",
+        "target_codebase",
+        "producer_report",
+        "producer_skill",
+        "evaluator_skill",
+        "git_revision"
+      ],
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "description": "Evaluation session ID; 'unknown' when unavailable."
+        },
+        "timestamp": {
+          "type": "string",
+          "pattern": "^[0-9]{8}-[0-9]{6}$",
+          "description": "Evaluation time, YYYYMMDD-HHMMSS."
+        },
+        "target_codebase": {
+          "type": "string",
+          "description": "Absolute path to the evaluated repository."
+        },
+        "producer_report": {
+          "type": "string",
+          "description": "Exact path to the evaluated Producer Report."
+        },
+        "producer_skill": {
+          "type": "string",
+          "description": "Path to the Producer SKILL.md."
+        },
+        "evaluator_skill": {
+          "type": "string",
+          "description": "Path to the Evaluator SKILL.md."
+        },
+        "git_revision": {
+          "type": ["string", "null"],
+          "description": "Evaluated Git commit SHA; null if unavailable."
+        }
+      }
+    },
+    "overall_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "strengths",
+        "weaknesses"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "strengths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "weaknesses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "requirement_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overall_understanding",
+        "core_components",
+        "verification"
+      ],
+      "properties": {
+        "overall_understanding": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "overview",
+            "architecture",
+            "runtime_view"
+          ],
+          "properties": {
+            "overview": {
+              "$ref": "#/$defs/coverage_checks"
+            },
+            "architecture": {
+              "$ref": "#/$defs/coverage_checks"
+            },
+            "runtime_view": {
+              "$ref": "#/$defs/coverage_checks"
+            }
+          }
+        },
+        "core_components": {
+          "$ref": "#/$defs/coverage_checks"
+        },
+        "verification": {
+          "$ref": "#/$defs/coverage_checks"
+        }
+      }
+    },
+    "factual_accuracy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "architecture",
+        "runtime_behavior",
+        "other_claims"
+      ],
+      "properties": {
+        "architecture": {
+          "type": "array",
+          "description": "Each explicit relationship in an architecture diagram must be checked separately.",
+          "items": {
+            "$ref": "#/$defs/architecture_check"
+          }
+        },
+        "runtime_behavior": {
+          "$ref": "#/$defs/factual_check_array"
+        },
+        "other_claims": {
+          "$ref": "#/$defs/factual_check_array"
+        }
+      }
+    },
+    "clarity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issues"
+      ],
+      "properties": {
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "description",
+              "report_location",
+              "severity"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "report_location": {
+                "type": "string"
+              },
+              "severity": {
+                "$ref": "#/$defs/severity"
+              }
+            }
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "category",
+          "severity",
+          "related_checks",
+          "description",
+          "impact"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "Coverage",
+              "Accuracy",
+              "Clarity"
+            ]
+          },
+          "severity": {
+            "$ref": "#/$defs/severity"
+          },
+          "related_checks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "related_findings",
+          "priority",
+          "action"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "related_findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "priority": {
+            "$ref": "#/$defs/severity"
+          },
+          "action": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "coverage_checks": {
+      "type": "array",
+      "description": "One item per applicable Producer Skill requirement. Do not merge independently verifiable checkpoints.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "requirement",
+          "evidence",
+          "verdict"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "requirement": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string",
+            "description": "Producer Report location and explanation of the coverage judgment, including missing details for FAIL."
+          },
+          "verdict": {
+            "enum": [
+              "PASS",
+              "FAIL"
+            ]
+          }
+        }
+      }
+    },
+    "architecture_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source",
+        "target",
+        "relationship",
+        "evidence",
+        "verdict"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string",
+          "description": "Source component in the diagram relationship."
+        },
+        "target": {
+          "type": "string",
+          "description": "Target component in the diagram relationship."
+        },
+        "relationship": {
+          "type": "string",
+          "description": "Direction and exact semantics of the relationship."
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source_evidence"
+          }
+        },
+        "verdict": {
+          "$ref": "#/$defs/accuracy_verdict"
+        }
+      }
+    },
+    "factual_check_array": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "claim",
+          "evidence",
+          "verdict"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "claim": {
+            "type": "string",
+            "description": "Specific factual claim extracted from the Producer Report."
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/source_evidence"
+            }
+          },
+          "verdict": {
+            "$ref": "#/$defs/accuracy_verdict"
+          }
+        }
+      }
+    },
+    "source_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "start_line",
+        "end_line",
+        "description"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "Source file path relative to target_codebase."
+        },
+        "start_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "description": {
+          "type": "string",
+          "description": "How this evidence supports, contradicts, or fails to establish the claim."
+        }
+      }
+    },
+    "accuracy_verdict": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN"
+      ]
+    },
+    "severity": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    }
+  }
+}

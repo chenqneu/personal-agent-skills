@@ -26,7 +26,7 @@ Independently evaluate a codebase understanding report for requirement coverage,
   - **Verification**: Separately check verification status, unresolved questions, unsupported claims, important uncertainties, and supporting references.
 - Treat sections as groups, not checkpoints; do not combine independently verifiable requirements or instances.
 - Verify each checkpoint against the Producer Report and relevant source evidence.
-- Present every checkpoint as a separate row in the final Requirement Coverage table, with Requirement, Evidence, and a strict PASS/FAIL verdict; mark partially satisfied requirements as FAIL and explain the unmet parts in Evidence.
+- Record every checkpoint as a separate JSON check item under the appropriate `requirement_coverage` category, with `id`, `requirement`, `evidence`, and a strict PASS/FAIL verdict; mark partially satisfied requirements as FAIL and explain the unmet parts in `evidence`.
 - Identify material omissions without demanding exhaustive file-by-file coverage.
 
 ### 2. Factual Accuracy - Does the content align with the facts?
@@ -37,6 +37,14 @@ Independently evaluate a codebase understanding report for requirement coverage,
 - Inspect cited implementations and their necessary context.
 - Identify incorrect, unsupported, ambiguous, or misleading claims.
 - Distinguish confirmed errors from unresolved uncertainties.
+- For architecture diagrams, present every significant component relationship
+  as an explicit check item, including the source component, target component,
+  relationship type, source-code evidence, and verification verdict.
+- Use PASS for claims supported by source evidence, FAIL for
+  contradicted claims, and UNKNOWN when available evidence is
+  insufficient to determine correctness.
+- Do not mark a relationship PASS without evidence supporting
+  its direction and semantics.
 
 ### 3. Clarity - Is the content clear and easy to understand?
 
@@ -47,33 +55,107 @@ Independently evaluate a codebase understanding report for requirement coverage,
 
 ## Output
 
-### 1. Overall Assessment
+Produce a machine-readable JSON evaluation report conforming to
+`report.schema.json` in the Evaluator Skill directory.
 
-- Summarize the report's reliability and completeness.
-- Identify its most significant strengths and weaknesses.
-- Present every Requirement Coverage checkpoint as a separate row in the final table, preserving the verification granularity established in the Workflow, with Requirement, Evidence, and Verdict.
+The report contains seven top-level sections:
 
-### 2. Findings
+1. `metadata`: Evaluation context and traceability.
+2. `overall_assessment`: Overall reliability, completeness,
+   strengths, and weaknesses.
+3. `requirement_coverage`: Requirement presence, completeness,
+   and compliance with the Producer Skill.
+4. `factual_accuracy`: Independent verification of factual claims
+   against source-code evidence.
+5. `clarity`: Material readability and structural clarity issues.
+6. `findings`: Substantive problems derived from evaluation checks.
+7. `recommendations`: Actionable improvements addressing findings.
 
-For each substantive issue:
-- Specify the affected report claim or section.
-- Explain the problem and its impact.
-- Provide precise report references and relevant source-code evidence when applicable.
-- Classify the issue as Coverage, Accuracy, or Clarity.
+Populate every required JSON key defined by the schema.
+Do not rename, omit, merge, or invent category keys.
 
-### 3. Recommendations
+Preserve individual checkpoint granularity.
+Assign unique IDs to check items.
+Use check-item IDs in `findings[].related_checks` to associate
+findings with their underlying checks, and finding IDs in
+`recommendations[].related_findings` to link recommendations
+to their findings.
 
-- Prioritize report corrections by their impact on codebase understanding.
-- Provide actionable suggestions supported by evaluation findings.
+Use PASS/FAIL for Requirement Coverage and
+PASS/FAIL/UNKNOWN for Factual Accuracy.
 
+An empty array means no applicable items were identified.
+Do not use an empty array to hide unverified or omitted checks.
+
+Refer to `report.example.json` in the Evaluator Skill directory
+for the expected JSON key structure and nesting.
+The example is a structural template; actual values and array lengths
+depend on the evaluation.
+
+Validate the output against `report.schema.json` before saving.
+
+### 1. Metadata
+- Evaluation session ID and timestamp.
+- Target codebase, Producer Report, Producer Skill, and Evaluator Skill paths.
+- Evaluated Git revision when available.
+
+### 2. Overall Assessment
+- Summary of reliability and completeness.
+- Significant strengths and weaknesses.
+
+### 3. Requirement Coverage
+- Preserve every checkpoint identified during the Workflow.
+- Organize checkpoints under the fixed JSON categories:
+  - `overall_understanding.overview`
+  - `overall_understanding.architecture`
+  - `overall_understanding.runtime_view`
+  - `core_components`
+  - `verification`
+- Record each checkpoint separately with a unique `id`,
+  `requirement`, `evidence`, and PASS/FAIL `verdict`.
+- For `core_components`, identify the corresponding component
+  explicitly in each checkpoint.
+
+### 4. Factual Accuracy
+- Record architecture diagram relationships individually.
+- Preserve each relationship's source, target, direction and
+  semantics (in `relationship`), source-code evidence, and
+  PASS/FAIL/UNKNOWN verdict.
+- Do not conclude that the architecture diagram is accurate when
+  any explicit relationship is FAIL or UNKNOWN.
+- Organize factual checks under the fixed JSON categories:
+  - `architecture`
+  - `runtime_behavior`
+  - `other_claims`
+
+### 5. Clarity
+- Record material clarity issues under `clarity.issues`, including
+  description, report location, and severity.
+- Include supporting evidence in the description when applicable.
+
+### 6. Findings
+- Record substantive issues with category, severity, description,
+  impact, and references to affected check items when applicable.
+
+### 7. Recommendations
+- Provide actionable recommendations linked to relevant findings.
+
+Do not replace structured check items with narrative summaries.
 
 ## Persistence
 
-- Save the evaluation under `.reports/codebase-understanding/evaluator/` in the target repository.
-- Name files `<session-id>_<timestamp>.md`, using the current agent session ID when available (otherwise `unknown`) and `YYYYMMDD-HHMMSS`.
-- Record the exact evaluated report path, including its session ID and timestamp, to ensure traceability.
-- Present a concise summary and the saved evaluation path in the conversation.
-- Record the absolute target codebase path, Producer Skill path, Evaluator Skill path, and evaluated Git revision (when available) in the evaluation report to support independent verification and reproducibility.
+- Save the complete machine-readable evaluation report under
+  `.reports/codebase-understanding/evaluator/` in the target repository.
+- Name files `<session-id>_<timestamp>.json`, using the current agent
+  session ID when available (otherwise `unknown`) and `YYYYMMDD-HHMMSS`.
+- Record the exact evaluated Producer Report path, including its
+  session ID and timestamp, to ensure traceability.
+- Record the absolute target codebase path, Producer Skill path,
+  Evaluator Skill path, and evaluated Git revision (when available)
+  in `metadata`.
+- Treat the JSON report as the authoritative evaluation artifact.
+- Present a concise summary and the saved evaluation path
+  in the conversation.
 
 ## Constraints
 
