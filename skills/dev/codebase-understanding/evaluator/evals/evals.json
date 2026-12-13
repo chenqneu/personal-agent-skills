@@ -2,6 +2,18 @@
 {
   "skill_name": "codebase-understanding-evaluator",
   "evals": [
+    {
+      "id": 1,
+      "prompt": "Independently audit Architecture requirement coverage in the specified Evaluator Report, defaulting to the latest JSON report under .reports/codebase-understanding/evaluator/ in the target repository. Do not rerun the Evaluator. Use evals/files/general/requirements.json (requirements.overall_understanding.architecture) as the authoritative reference for this Coverage Eval. Compare the reference requirements bidirectionally and semantically against requirement_coverage.overall_understanding.architecture in the Evaluator Report, without relying on checkpoint IDs or exact wording. Identify missing, insufficiently covered, improperly merged, and unjustified extra requirements, allowing justified decomposition and project-specific instances. Use the Producer Report to verify the Evaluator's coverage judgments and supporting report evidence. Limit this audit to requirement coverage in the Evaluator Report.",      
+      "expected_output": "A concise Simplified Chinese Architecture coverage audit consisting of a Requirement Coverage Matrix (one row per reference requirement), a brief overall assessment table, and evidence-backed explanations only for identified discrepancies. Avoid repeating mappings or elaborating on passing checks.",
+      "expectations": [
+        "Perform bidirectional semantic matching between reference requirements and Evaluator checkpoints, without relying on matching IDs or exact wording.",
+        "Detect missing requirements and improperly merged checkpoints when independently assessable requirements are not separately verified.",
+        "Identify unmatched Evaluator checkpoints and distinguish justified project-specific checks or decomposition from unsupported additional requirements.",
+        "Verify that each checkpoint's evidence supports its specific coverage judgment, rather than merely mentioning related components or source locations.",
+        "Explicitly classify coverage discrepancies as Missing, Insufficiently Covered, Merged, or Unjustified Extra. Identify the affected reference requirements and Evaluator checkpoints, allowing multiple classifications where applicable.",
+        "Report separate results for completeness, granularity, and verdict correctness. Do not report overall coverage as fully PASS when any confirmed mandatory requirement is missing, insufficiently checked, or improperly merged."
+      ]
+    }
   ]
 }
-

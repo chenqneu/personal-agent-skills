@@ -1,0 +1,159 @@
+
+{
+  "schema_version": "0.1",
+  "source": {
+    "file": "skills/dev/codebase-understanding/SKILL.md",
+    "section": "Output"
+  },
+  "requirements": {
+    "overall_understanding": {
+      "overview": [
+        {
+          "requirement": "Summarize the project's objectives.",
+          "applicability": "always"
+        },
+        {
+          "requirement": "Summarize the overall solution.",
+          "applicability": "always"
+        }
+      ],
+      "architecture": [
+        {
+          "requirement": "Provide a high-level overview of core components.",
+          "applicability": "always"
+        },
+        {
+          "requirement": "Describe the responsibilities of core components.",
+          "applicability": "always"
+        },
+        {
+          "requirement": "Clearly show system boundaries.",
+          "applicability": "always"
+        },
+        {
+          "requirement": "Clearly show key component relationships.",
+          "applicability": "always"
+        },
+        {
+          "requirement": "Identify external dependencies.",
+          "applicability": "always"
+        },
+        {
+          "requirement": "Distinguish direct dependencies from runtime interactions.",
+          "applicability": "always"
+        },
+        {
+          "requirement": "Avoid misleading transitive relationships.",
+          "applicability": "always"
+        },
+        {
+          "requirement": "Use a concise text architecture diagram.",
+          "applicability": "always"
+        },
+        {
+          "requirement": "Ensure the architecture diagram reflects the actual architecture.",
+          "applicability": "always"
+        },
+        {
+          "requirement": "Avoid imposing predefined architectural layers.",
+          "applicability": "always"
+        },
+        {
+          "requirement": "Focus on structural relationships and leave execution details to the Runtime View.",
+          "applicability": "always"
+        }
+      ],
+      "runtime_view": [
+        {
+          "requirement": "Explain how core components collaborate to accomplish critical tasks.",
+          "applicability": "per_flow"
+        },
+        {
+          "requirement": "Illustrate end-to-end execution paths using concise text diagrams.",
+          "applicability": "per_flow"
+        },
+        {
+          "requirement": "Show component interactions.",
+          "applicability": "per_flow"
+        },
+        {
+          "requirement": "Show relevant data and state transitions.",
+          "applicability": "per_flow"
+        },
+        {
+          "requirement": "Show key branches where applicable.",
+          "applicability": "per_flow_when_applicable"
+        },
+        {
+          "requirement": "Show feedback loops where applicable.",
+          "applicability": "per_flow_when_applicable"
+        },
+        {
+          "requirement": "Show termination conditions where applicable.",
+          "applicability": "per_flow_when_applicable"
+        },
+        {
+          "requirement": "Group multiple execution flows under a single section.",
+          "applicability": "when_multiple_flows"
+        },
+        {
+          "requirement": "Use subsections for individual execution flows.",
+          "applicability": "when_multiple_flows"
+        },
+        {
+          "requirement": "Verify that each execution flow diagram accurately represents its execution path, including relevant data/state transitions, branches, feedback loops, and termination conditions.",
+          "applicability": "per_flow"
+        }
+      ]
+    },
+    "core_components": [
+      {
+        "requirement": "Explain the component's responsibilities and role in the overall architecture.",
+        "applicability": "per_component"
+      },
+      {
+        "requirement": "Identify key classes, functions, interfaces, and their precise source locations.",
+        "applicability": "per_component"
+      },
+      {
+        "requirement": "Explain how core design and implementation support the overall solution.",
+        "applicability": "per_component"
+      },
+      {
+        "requirement": "Highlight meaningful limitations, confirmed issues, and unresolved questions when relevant.",
+        "applicability": "per_component_when_relevant"
+      },
+      {
+        "requirement": "Assess cohesion and coupling when relevant, highlighting significant design strengths or weaknesses supported by source evidence.",
+        "applicability": "per_component_when_relevant"
+      }
+    ],
+    "verification": [
+      {
+        "requirement": "Summarize the overall verification status.",
+        "applicability": "always"
+      },
+      {
+        "requirement": "List unresolved questions.",
+        "applicability": "when_present"
+      },
+      {
+        "requirement": "List unsupported claims.",
+        "applicability": "when_present"
+      },
+      {
+        "requirement": "List important uncertainties.",
+        "applicability": "when_present"
+      },
+      {
+        "requirement": "Provide relevant source references for listed verification issues.",
+        "applicability": "when_present"
+      },
+      {
+        "requirement": "Avoid repeating successfully verified findings already supported by evidence in the report.",
+        "applicability": "always"
+      }
+    ]
+  }
+}
+
