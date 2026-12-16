@@ -51,11 +51,11 @@ Present findings progressively, from the overall picture to essential implementa
 - Summarize the project's objectives and overall solution.
 
 - **Architecture (Static View)**:
-  - Provide a high-level overview of the system's core components and their responsibilities.
-  - Clearly show system boundaries, key component relationships, and external dependencies.
-  - Distinguish direct dependencies from runtime interactions, and avoid misleading transitive relationships.
-  - Use a concise text diagram that reflects the actual architecture, without imposing predefined layers.
-  - Focus on structural relationships; leave execution details to the Runtime View.
+  - Start with a unified, high-level system architecture diagram showing the core subsystems, their boundaries, and direct relationships.
+  - Explicitly connect related subsystems with meaningful, directional relationships (e.g., dependencies, composition, shared interfaces), rather than presenting disconnected component lists or trees.
+  - Keep the overview concise and focused on architectural structure; expand complex subsystems separately when necessary.
+  - Identify key external dependencies and distinguish structural dependencies from runtime interactions. Avoid misleading transitive or hierarchical relationships.
+  - Use a text-based diagram that reflects the actual architecture without imposing predefined layers or structures. Leave execution details to the Runtime View.
 
 - **Main Execution Flow (Runtime View)**:
   - Explain how core components collaborate to accomplish critical tasks.
